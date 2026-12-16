@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101510">
+<title>ULTRA UNBLOCKED — Game Hub</title>
+<style>
+:root{--bg:#0b0e0c;--panel:#141a16;--panel2:#1b241e;--green:#8cff4f;--muted:#a7b3a9;--line:#29352c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#263d28 0,transparent 42%),var(--bg);color:#f3f7f3;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,56px);border-bottom:1px solid var(--line);background:#0b0e0ce8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:20px}.brand span{color:var(--green)}nav{display:flex;gap:22px}nav a{color:var(--muted);text-decoration:none}nav a:hover{color:white}.pill{border:1px solid #45613f;color:var(--green);border-radius:99px;padding:7px 12px;font-size:12px}
+main{max-width:1180px;margin:auto;padding:34px 22px 70px}.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;background:linear-gradient(115deg,#1a2b1d,#101813 65%);border:1px solid #304333;border-radius:24px;padding:clamp(24px,5vw,54px);overflow:hidden}
+.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.02;margin:12px 0}.hero p{color:#c2cec4;max-width:590px}.hero-art{min-height:210px;display:grid;place-items:center;font-size:clamp(90px,15vw,160px);filter:drop-shadow(0 12px 28px #0008)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;background:var(--green);color:#10200e}.btn.secondary{background:#29372d;color:#eff7ef;border:1px solid #405343}
+.toolbar{display:flex;gap:12px;align-items:center;margin:30px 0 18px;flex-wrap:wrap}.search{flex:1;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px;color:white;font:inherit}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:10px 13px;border-radius:9px;cursor:pointer}.filter.active{color:var(--green);border-color:#60884f;background:#1b2a1c}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}.section-head h2{margin:0;font-size:23px}.section-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.game{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.18s}.game:hover{transform:translateY(-3px);border-color:#638653}.cover{height:145px;display:grid;place-items:center;font-size:58px;background:linear-gradient(135deg,#243b2b,#15201a)}.cover.blue{background:linear-gradient(135deg,#203a50,#17202b)}.cover.purple{background:linear-gradient(135deg,#40305a,#211b30)}.cover.orange{background:linear-gradient(135deg,#59402b,#2b2118)}.game-body{padding:15px}.game h3{margin:0 0 4px}.game p{margin:0 0 14px;color:var(--muted);font-size:13px}.meta{display:flex;justify-content:space-between;align-items:center}.tag{font-size:11px;color:#c3d2c5;background:#253128;padding:4px 8px;border-radius:99px}.play{background:#26372a;color:var(--green);border:1px solid #405b43;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700}
+.notice{margin-top:26px;border:1px solid var(--line);background:#111713;border-radius:14px;padding:16px;color:var(--muted);font-size:13px}.notice strong{color:#e9f3e9}
+footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:#819087;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.dialog{width:min(720px,100%);background:#111813;border:1px solid #405343;border-radius:18px;padding:20px}.dialog-head{display:flex;justify-content:space-between;align-items:center}.close{background:#29372d;color:white;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}canvas{display:block;width:100%;max-width:640px;height:260px;background:linear-gradient(#172a20,#0b120e);border:1px solid #344638;border-radius:12px;margin:14px auto}.game-help{text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr}.hero-art{min-height:100px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.cover{height:125px}header{height:62px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ULTRA <span>UNBLOCKED</span></div>
+  <nav><a href="#games">Juegos</a><a href="#about">Acerca de</a></nav>
+  <div class="pill">● GRATIS · SIN CUENTA</div>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Tu zona de juegos</div>
+      <h1>Juega más.<br><span style="color:var(--green)">Espera menos.</span></h1>
+      <p>Una biblioteca ligera de juegos para navegador, diseñada para funcionar en computadoras y móviles compatibles.</p>
+      <div class="actions"><a class="btn" href="#games" style="text-decoration:none">Explorar juegos ↓</a><button class="btn secondary" onclick="openGame('runner')">Jugar ahora</button></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">🎮</div>
+  </section>
+
+  <div class="toolbar" id="games">
+    <input class="search" id="search" type="search" placeholder="Buscar un juego..." aria-label="Buscar juegos">
+    <div class="filters">
+      <button class="filter active" data-filter="Todos">Todos</button>
+      <button class="filter" data-filter="Arcade">Arcade</button>
+      <button class="filter" data-filter="Puzles">Puzles</button>
+      <button class="filter" data-filter="Carreras">Carreras</button>
+    </div>
+  </div>
+
+  <div class="section-head"><h2>Biblioteca</h2><small id="count">4 juegos</small></div>
+  <section class="grid" id="grid">
+    <article class="game" data-name="neon runner" data-category="Arcade">
+      <div class="cover">🏃</div><div class="game-body"><h3>Neon Runner</h3><p>Salta los obstáculos y consigue puntos.</p><div class="meta"><span class="tag">Arcade · Ligero</span><button class="play" onclick="openGame('runner')">Jugar</button></div></div>
+    </article>
+    <article class="game" data-name="memory mix" data-category="Puzles">
+      <div class="cover purple">🧠</div><div class="game-body"><h3>Memory Mix</h3><p>Entrena tu memoria con parejas de símbolos.</p><div class="meta"><span class="tag">Puzles · Ligero</span><button class="play" onclick="openGame('memory')">Próximamente</button></div></div>
+    </article>
+    <article class="game" data-name="pixel racer" data-category="Carreras">
+      <div class="cover blue">🏎️</div><div class="game-body"><h3>Pixel Racer</h3><p>Carreras arcade de estilo retro.</p><div class="meta"><span class="tag">Carreras · Ligero</span><button class="play" onclick="openGame('soon')">Próximamente</button></div></div>
+    </article>
+    <article class="game" data-name="orbit blocks" data-category="Puzles">
+      <div class="cover orange">🪐</div><div class="game-body"><h3>Orbit Blocks</h3><p>Ordena las piezas y completa el desafío.</p><div class="meta"><span class="tag">Puzles · Ligero</span><button class="play" onclick="openGame('soon')">Próximamente</button></div></div>
+    </article>
+  </section>
+
+  <section class="notice" id="about"><strong>Sobre ULTRA UNBLOCKED:</strong> este prototipo incluye un minijuego original y una biblioteca de demostración. Los juegos de terceros deben añadirse con permiso de sus creadores. Los títulos comerciales exigentes, como GTA V, no se ejecutan directamente en un navegador básico; podrían ofrecerse mediante un servicio oficial de juego en la nube cuando sea compatible y esté disponible. Esta página no evita bloqueos de redes o controles del dispositivo.</section>
+</main>
+<footer>ULTRA UNBLOCKED · Prototipo 1.0 · Hecho para la web</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Juego">
+  <div class="dialog">
+    <div class="dialog-head"><h2 id="gameTitle">Neon Runner</h2><button class="close" onclick="closeGame()">Cerrar ✕</button></div>
+    <canvas id="gameCanvas" width="640" height="260"></canvas>
+    <div class="game-help" id="help">Pulsa ESPACIO, toca el juego o usa el botón para saltar. Evita los bloques.</div>
+    <div style="text-align:center;margin-top:12px"><button class="btn" onclick="restart()">Reiniciar</button></div>
+  </div>
+</div>
+<script>
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('.game')], filters=[...document.querySelectorAll('.filter')];
+let active='Todos';
+function update(){let q=search.value.toLowerCase(),n=0;cards.forEach(c=>{let ok=(active==='Todos'||c.dataset.category===active)&&c.dataset.name.includes(q);c.style.display=ok?'':'none';if(ok)n++});document.getElementById('count').textContent=n+' juegos'}
+search.addEventListener('input',update);filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');active=b.dataset.filter;update()}));
+const modal=document.getElementById('modal'),canvas=document.getElementById('gameCanvas'),ctx=canvas.getContext('2d');
+let player,obstacles,score,over,raf,running=false;
+function openGame(which){if(which!=='runner'){document.getElementById('gameTitle').textContent='Muy pronto';document.getElementById('help').textContent='Este juego todavía no está disponible en el prototipo.';modal.classList.add('open');return}
+document.getElementById('gameTitle').textContent='Neon Runner';document.getElementById('help').textContent='Pulsa ESPACIO, toca el juego o usa el botón para saltar. Evita los bloques.';modal.classList.add('open');restart()}
+function closeGame(){modal.classList.remove('open');running=false;cancelAnimationFrame(raf)}
+function restart(){cancelAnimationFrame(raf);player={x:75,y:190,vy:0};obstacles=[];score=0;over=false;running=true;loop()}
+function jump(){if(running&&!over&&player.y>=189)player.vy=-12;if(over)restart()}
+canvas.addEventListener('pointerdown',jump);document.addEventListener('keydown',e=>{if(e.code==='Space'&&modal.classList.contains('open')){e.preventDefault();jump()}if(e.code==='Escape')closeGame()});
+function loop(){if(!running)return;ctx.clearRect(0,0,640,260);ctx.fillStyle='#8cff4f';ctx.fillRect(0,220,640,3);
+player.vy+=.55;player.y+=player.vy;if(player.y>190){player.y=190;player.vy=0}
+if(Math.random()<.018)obstacles.push({x:650,w:22+Math.random()*18,h:25+Math.random()*25});
+obstacles.forEach(o=>o.x-=5);obstacles=obstacles.filter(o=>o.x>-40);
+ctx.fillStyle='#8cff4f';ctx.fillRect(player.x,player.y,26,30);
+ctx.fillStyle='#ff8b4f';obstacles.forEach(o=>{ctx.fillRect(o.x,220-o.h,o.w,o.h);if(player.x<o.x+o.w&&player.x+26>o.x&&player.y+30>220-o.h)over=true});
+score++;ctx.fillStyle='#eaf5eb';ctx.font='16px system-ui';ctx.fillText('Puntos: '+Math.floor(score/5),520,28);
+if(over){ctx.fillStyle='#08100b';ctx.fillRect(130,75,380,90);ctx.fillStyle='white';ctx.font='bold 26px system-ui';ctx.fillText('¡Fin del juego!',230,115);ctx.font='15px system-ui';ctx.fillText('Pulsa Reiniciar para intentarlo otra vez',175,143);running=false;return}
+raf=requestAnimationFrame(loop)}
+</script>
+</body>
+</html>
